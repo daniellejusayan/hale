@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+/* Dark mode follows a .dark class on <html> (set from the user's preference). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Palette: pandan (brand + actions), beet (fitness), turmeric (nutrition),
+   butterfly pea (mind & sleep), water (hydration). Each domain keeps its
+   colour everywhere in the app, so colour always means the same thing.
+   ------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+  --c-paper: #f3f6f4;
+  --c-surface: #ffffff;
+  --c-sunken: #eaf0ec;
+  --c-ink: #10261f;
+  --c-ink-2: #33463f;
+  --c-muted: #5e716a;
+  --c-line: #dce4df;
+  --c-line-strong: #c5cec9;
+  --c-rule: #10261f;
+
+  --c-pandan: #157a4f;
+  --c-pandan-hover: #0f6641;
+  --c-on-pandan: #ffffff;
+  --c-pandan-soft: #e2f1e9;
+  --c-pandan-text: #126c46;
+
+  --c-beet: #c8325f;
+  --c-beet-soft: #fbe7ed;
+  --c-beet-text: #a8284f;
+  --c-turmeric: #c27f00;
+  --c-turmeric-soft: #fcf0d3;
+  --c-turmeric-text: #8a5a00;
+  --c-pea: #4c56c9;
+  --c-pea-soft: #e8eafb;
+  --c-pea-text: #3d46b0;
+  --c-water: #1c86a6;
+  --c-water-soft: #dff1f7;
+  --c-water-text: #146a84;
+
+  --c-warn: #b45309;
+  --c-warn-soft: #fef3e2;
+  --c-danger: #b42318;
+  --c-danger-soft: #fdecea;
+
+  /* chart chrome */
+  --c-grid: #e7ece9;
+  --c-axis: #c5cec9;
+  --c-tooltip: #10261f;
+  --c-on-tooltip: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --c-paper: #0c1512;
+  --c-surface: #13201b;
+  --c-sunken: #0f1a16;
+  --c-ink: #e7f0ec;
+  --c-ink-2: #c9d6d0;
+  --c-muted: #93a79f;
+  --c-line: #24352e;
+  --c-line-strong: #3a4a44;
+  --c-rule: #e7f0ec;
+
+  --c-pandan: #3db883;
+  --c-pandan-hover: #52c893;
+  --c-on-pandan: #06140e;
+  --c-pandan-soft: #173a2b;
+  --c-pandan-text: #5fd29e;
+
+  --c-beet: #e85f8a;
+  --c-beet-soft: #3a1823;
+  --c-beet-text: #f38eae;
+  --c-turmeric: #c9921f;
+  --c-turmeric-soft: #3a2c0c;
+  --c-turmeric-text: #e9b95a;
+  --c-pea: #7f87ee;
+  --c-pea-soft: #23264a;
+  --c-pea-text: #a7adf6;
+  --c-water: #3aa5c6;
+  --c-water-soft: #12313b;
+  --c-water-text: #74c6e0;
+
+  --c-warn: #f0a24a;
+  --c-warn-soft: #3b2810;
+  --c-danger: #f2877d;
+  --c-danger-soft: #3d1814;
+
+  --c-grid: #22302b;
+  --c-axis: #3a4a44;
+  --c-tooltip: #e7f0ec;
+  --c-on-tooltip: #0c1512;
+}
+
+@theme inline {
+  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  /* One family: Archivo. Width does the work: 100% for reading, wider for headings. */
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-paper: var(--c-paper);
+  --color-surface: var(--c-surface);
+  --color-sunken: var(--c-sunken);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-rule: var(--c-rule);
+  --color-pandan: var(--c-pandan);
+  --color-pandan-hover: var(--c-pandan-hover);
+  --color-on-pandan: var(--c-on-pandan);
+  --color-pandan-soft: var(--c-pandan-soft);
+  --color-pandan-text: var(--c-pandan-text);
+  --color-beet: var(--c-beet);
+  --color-beet-soft: var(--c-beet-soft);
+  --color-beet-text: var(--c-beet-text);
+  --color-turmeric: var(--c-turmeric);
+  --color-turmeric-soft: var(--c-turmeric-soft);
+  --color-turmeric-text: var(--c-turmeric-text);
+  --color-pea: var(--c-pea);
+  --color-pea-soft: var(--c-pea-soft);
+  --color-pea-text: var(--c-pea-text);
+  --color-water: var(--c-water);
+  --color-water-soft: var(--c-water-soft);
+  --color-water-text: var(--c-water-text);
+  --color-warn: var(--c-warn);
+  --color-warn-soft: var(--c-warn-soft);
+  --color-danger: var(--c-danger);
+  --color-danger-soft: var(--c-danger-soft);
+}
+
+@layer base {
+  html {
+    background: var(--c-paper);
+    color: var(--c-ink-2);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-stretch: 100%;
+    font-size: 1rem;
+    line-height: 1.55;
+    min-height: 100dvh;
+  }
+  h1, h2, h3, h4 {
+    color: var(--c-ink);
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--c-pandan);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--c-pandan-soft);
+    color: var(--c-ink);
+  }
+  input, select, textarea, button {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer components {
+  /* The "label" heading: a thick rule opens a section, like a nutrition label. */
+  .rule-head {
+    border-top: 4px solid var(--c-rule);
+    padding-top: 0.7rem;
+  }
+  /* Hairline between items inside a section. */
+  .hairline > * + * {
+    border-top: 1px solid var(--c-line);
+  }
+  .display {
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    color: var(--c-ink);
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .panel {
+    background: var(--c-surface);
+    border: 1px solid var(--c-line);
+    border-radius: 16px;
+  }
+}
+
+/* Breathing guide: the circle eases between sizes; the phase sets the duration. */
+.breath-orb {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

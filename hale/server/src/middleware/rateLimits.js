@@ -1,0 +1,65 @@
+import { rateLimit, ipKeyGenerator } from "express-rate-limit";
+import { env } from "../config/env.js";
+
+const isTest = env.NODE_ENV === "test";
+const message = (text) => ({ error: text });
+const base = { standardHeaders: "draft-8", legacyHeaders: false };
+
+// Every API route: generous limit that only stops abuse.
+export const apiLimiter = rateLimit({
+  ...base,
+  windowMs: 5 * 60 * 1000,
+  limit: isTest ? 10000 : 1000,
+  message: message("Too many requests. Please slow down."),
+});
+
+// Login: counts only failed attempts, per IP + email, to stop password guessing.
+export const loginLimiter = rateLimit({
+  ...base,
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  skipSuccessfulRequests: true,
+  keyGenerator: (req) => `${ipKeyGenerator(req.ip)}|${String(req.body?.email || "").toLowerCase()}`,
+  message: message("Too many failed logins. Please wait 15 minutes and try again."),
+});
+
+export const registerLimiter = rateLimit({
+  ...base,
+  windowMs: 60 * 60 * 1000,
+  limit: isTest ? 1000 : 10,
+  message: message("Too many accounts created from this network. Try again later."),
+});
+
+export const demoLimiter = rateLimit({
+  ...base,
+  windowMs: 60 * 60 * 1000,
+  limit: isTest ? 1000 : 5,
+  message: message("Too many demo accounts from this network. Try again later."),
+});
+
+// AI coach calls cost money/quota, so each user gets 20 per 10 minutes.
+export const coachLimiter = rateLimit({
+  ...base,
+  windowMs: 10 * 60 * 1000,
+  limit: 20,
+  keyGenerator: (req) => `user:${req.user?.id}`,
+  message: message("You've asked the coach a lot recently. Try again in a few minutes."),
+});
+
+// Meal estimates use the same AI quota as the coach: 30 per user every 10 minutes.
+export const estimateLimiter = rateLimit({
+  ...base,
+  windowMs: 10 * 60 * 1000,
+  limit: 30,
+  keyGenerator: (req) => `estimate:${req.user?.id}`,
+  message: message("You've made a lot of estimates recently. Try again in a few minutes, or use Quick add."),
+});
+
+// Code checks and resends: per user, on top of the 5-tries-per-code rule.
+export const verifyLimiter = rateLimit({
+  ...base,
+  windowMs: 15 * 60 * 1000,
+  limit: isTest ? 1000 : 30,
+  keyGenerator: (req) => `verify:${req.user?.id}`,
+  message: message("Too many attempts. Please wait 15 minutes and try again."),
+});
