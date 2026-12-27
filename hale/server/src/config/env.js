@@ -11,7 +11,7 @@ const schema = z.object({
   JWT_EXPIRES_IN: z.string().default("7d"),
   // Comma-separated list of front-end origins allowed by CORS (local dev, previews).
   CLIENT_ORIGIN: z.string().default("http://localhost:5173"),
-  // How many proxies sit in front of the app (Render = 1, Netlify proxy + Render = 2).
+  // How many proxies sit in front of the app (Vercel = 1; a plain server behind the Netlify proxy = 2).
   TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(1),
   // "Try the demo" creates a temporary account filled with sample data.
   DEMO_ENABLED: z
@@ -22,8 +22,8 @@ const schema = z.object({
   AI_API_KEY: z.string().optional(),
   AI_BASE_URL: z.url().default("https://generativelanguage.googleapis.com/v1beta/openai"),
   AI_MODEL: z.string().default("gemini-3.5-flash-lite"),
-  // Email for sign-up verification codes, sent with Brevo's HTTP API (works on Render's
-  // free plan, which blocks SMTP). Without a key, codes are printed in the server log.
+  // Email for sign-up verification codes, sent with Brevo's HTTP API (works on free hosts
+  // that block SMTP). Without a key, codes are printed in the server log.
   BREVO_API_KEY: z.string().optional(),
   EMAIL_FROM: z.union([z.email(), z.literal("")]).optional(),
   EMAIL_FROM_NAME: z.string().default("Hale"),

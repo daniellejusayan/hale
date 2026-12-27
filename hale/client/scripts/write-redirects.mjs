@@ -1,5 +1,5 @@
 // Runs after `vite build`. Writes dist/_redirects for Netlify:
-//  1. /api/*  -> your Render API (a proxy, so the browser sees one site and the
+//  1. /api/*  -> your API on Vercel (a proxy, so the browser sees one site and the
 //     httpOnly login cookie is a normal first-party cookie)
 //  2. /*      -> index.html, so React Router can handle every page URL
 import { writeFileSync } from "node:fs";
@@ -9,14 +9,14 @@ const rules = [];
 
 if (origin) {
   if (!/^https?:\/\/[^/]+$/.test(origin)) {
-    console.error(`API_ORIGIN must look like https://your-api.onrender.com (got "${origin}")`);
+    console.error(`API_ORIGIN must look like https://your-api.vercel.app (got "${origin}")`);
     process.exit(1);
   }
   rules.push(`/api/*  ${origin}/api/:splat  200!`);
 } else if (process.env.NETLIFY) {
   console.error(
     "API_ORIGIN is not set. In Netlify open Site configuration > Environment variables and add\n" +
-      "API_ORIGIN = https://<your-render-service>.onrender.com, then redeploy.",
+      "API_ORIGIN = https://<your-api>.vercel.app, then redeploy.",
   );
   process.exit(1);
 } else {

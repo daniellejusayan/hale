@@ -1,15 +1,25 @@
+import crypto from "node:crypto";
 import { rateLimit, ipKeyGenerator } from "express-rate-limit";
 import { env } from "../config/env.js";
+import { COOKIE_NAME } from "./auth.js";
 
 const isTest = env.NODE_ENV === "test";
 const message = (text) => ({ error: text });
 const base = { standardHeaders: "draft-8", legacyHeaders: false };
+
+// Some hosts (Vercel behind the Netlify proxy) only see the proxy's IP, which many users
+// share. So logged-in requests are counted per session, and only anonymous ones per IP.
+const sessionOrIp = (req) => {
+  const token = req.cookies?.[COOKIE_NAME];
+  return token ? `s:${crypto.createHash("sha256").update(token).digest("hex").slice(0, 32)}` : ipKeyGenerator(req.ip);
+};
 
 // Every API route: generous limit that only stops abuse.
 export const apiLimiter = rateLimit({
   ...base,
   windowMs: 5 * 60 * 1000,
   limit: isTest ? 10000 : 1000,
+  keyGenerator: sessionOrIp,
   message: message("Too many requests. Please slow down."),
 });
 
@@ -26,15 +36,15 @@ export const loginLimiter = rateLimit({
 export const registerLimiter = rateLimit({
   ...base,
   windowMs: 60 * 60 * 1000,
-  limit: isTest ? 1000 : 10,
-  message: message("Too many accounts created from this network. Try again later."),
+  limit: isTest ? 1000 : 30,
+  message: message("Too many new accounts right now. Please try again later."),
 });
 
 export const demoLimiter = rateLimit({
   ...base,
   windowMs: 60 * 60 * 1000,
-  limit: isTest ? 1000 : 5,
-  message: message("Too many demo accounts from this network. Try again later."),
+  limit: isTest ? 1000 : 20,
+  message: message("Too many demo accounts right now. Please try again later."),
 });
 
 // AI coach calls cost money/quota, so each user gets 20 per 10 minutes.

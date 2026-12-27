@@ -1,13 +1,13 @@
-# Netlify settings for the React app (the API runs on Render).
+# Netlify settings for the React app (the API runs on Vercel).
 [build]
-  base = "client"
+  base = "hale/client"
   command = "npm run build"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "22"
   # Also add API_ORIGIN in Netlify → Site configuration → Environment variables,
-  # e.g. https://hale-api.onrender.com. The build writes the /api/* proxy rule from it.
+  # e.g. https://hale-api.vercel.app. The build writes the /api/* proxy rule from it.
 
 [[headers]]
   for = "/*"

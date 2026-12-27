@@ -57,19 +57,19 @@ Hale is a full-stack MERN app for looking after your body and mind in one place.
 | Database | MongoDB Atlas |
 | Security | bcrypt password hashing, JWT in an httpOnly cookie, helmet, CORS allowlist, rate limiting |
 | Tests | Node's built-in test runner, Supertest, an in-memory MongoDB |
-| Hosting | Netlify (front end), Render (API), GitHub Actions (CI) |
+| Hosting | Netlify (front end), Vercel (API), GitHub Actions (CI) |
 
 ## How it fits together
 
 ```mermaid
 flowchart LR
   B[Browser<br/>React app] -- "/api/* (same site)" --> N[Netlify]
-  N -- proxy --> R[Render<br/>Express API]
+  N -- proxy --> R[Vercel<br/>Express API]
   R -- Mongoose --> M[(MongoDB Atlas)]
   R -. optional .-> AI[AI provider<br/>OpenAI-compatible]
 ```
 
-Netlify serves the React app and forwards every `/api/*` request to the Express API on Render. To the browser it is one website, so the login cookie is an ordinary first-party, httpOnly cookie that JavaScript can't read.
+Netlify serves the React app and forwards every `/api/*` request to the Express API on Vercel. To the browser it is one website, so the login cookie is an ordinary first-party, httpOnly cookie that JavaScript can't read.
 
 ## Project structure
 
@@ -98,8 +98,7 @@ hale/
 │   │   └── index.js         starts the server
 │   ├── scripts/seed-demo.js demo account with 30 days of data
 │   └── test/                API tests
-├── render.yaml              Render Blueprint for the API
-├── netlify.toml             Netlify build settings and security headers
+├── (repo root) netlify.toml and .github/workflows/ci.yml: Netlify settings and the test workflow
 └── DEPLOYMENT.md            step-by-step deployment guide
 ```
 
@@ -131,10 +130,10 @@ In development, Vite forwards `/api` to `http://localhost:5000`, exactly like Ne
 | --- | --- | --- |
 | `MONGODB_URI` | yes | MongoDB connection string |
 | `JWT_SECRET` | yes | At least 32 random characters, used to sign login tokens |
-| `NODE_ENV` | no | `production` on Render (turns on secure cookies) |
-| `PORT` | no | Port to listen on (Render sets it automatically) |
+| `NODE_ENV` | no | `production` when deployed (turns on secure cookies) |
+| `PORT` | no | Port for `npm start` (not used on Vercel) |
 | `CLIENT_ORIGIN` | no | Front-end URL(s) allowed by CORS, comma-separated |
-| `TRUST_PROXY` | no | Number of proxies in front of the API: `2` behind Netlify + Render |
+| `TRUST_PROXY` | no | Number of proxies in front of the API: `1` on Vercel |
 | `JWT_EXPIRES_IN` | no | Session length, default `7d` |
 | `DEMO_ENABLED` | no | `true` shows "Try the demo" |
 | `AI_API_KEY` | no | Turns on the AI coach. Leave empty to keep it off |
@@ -142,7 +141,7 @@ In development, Vite forwards `/api` to `http://localhost:5000`, exactly like Ne
 | `BREVO_API_KEY`, `EMAIL_FROM` | for real sign-ups | Send the verification codes through Brevo. Without them, codes are printed in the server log (fine on your computer) |
 | `EMAIL_FROM_NAME` | no | Sender name on the emails, default `Hale` |
 
-On Netlify the front end needs one variable: `API_ORIGIN`, the URL of your Render API.
+On Netlify the front end needs one variable: `API_ORIGIN`, the URL of your Vercel API.
 
 ## API overview
 
@@ -185,7 +184,7 @@ npm test
 
 ## Deployment
 
-See **[DEPLOYMENT.md](DEPLOYMENT.md)** for the full walkthrough: MongoDB Atlas, GitHub, Render and Netlify.
+See **[DEPLOYMENT.md](DEPLOYMENT.md)** for the full walkthrough: MongoDB Atlas, GitHub, Vercel and Netlify.
 
 ## Notes
 

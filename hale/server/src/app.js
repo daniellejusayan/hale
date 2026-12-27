@@ -15,7 +15,7 @@ export function createApp() {
   const app = express();
   const allowedOrigins = env.CLIENT_ORIGIN.split(",").map((o) => o.trim()).filter(Boolean);
 
-  app.set("trust proxy", env.TRUST_PROXY); // real client IPs behind Render / Netlify
+  app.set("trust proxy", env.TRUST_PROXY); // real client IPs behind the host's proxy
   app.use(helmet()); // secure HTTP headers
   app.use(
     cors({

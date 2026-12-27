@@ -1,6 +1,6 @@
 // Loads variables from server/.env into process.env (local development only).
 // Uses Node's built-in loader, so no "dotenv" package is needed.
-// On Render the variables come from the dashboard, so a missing file is fine.
+// When deployed, the variables come from the host's dashboard, so a missing file is fine.
 try {
   process.loadEnvFile();
 } catch {

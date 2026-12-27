@@ -14,7 +14,7 @@ import { HEALTHY_BMI, MIN_CALORIES, CONSIDERATIONS } from "../services/health.js
 
 const router = Router();
 
-// Health check used by Render (and by the app to wake a sleeping free server).
+// Health check for the host (and used by the app to wake a sleeping free server).
 router.get("/health", (_req, res) => {
   res.json({ ok: true, db: mongoose.connection.readyState === 1 ? "connected" : "disconnected", time: new Date().toISOString() });
 });

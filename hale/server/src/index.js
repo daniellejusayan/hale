@@ -11,7 +11,7 @@ async function start() {
     console.log(`Hale API listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);
   });
 
-  // Render sends SIGTERM before restarting: finish requests, then close the DB.
+  // Hosts send SIGTERM before restarting: finish requests, then close the DB.
   const shutdown = async (signal) => {
     console.log(`${signal} received, shutting down...`);
     server.close(async () => {
