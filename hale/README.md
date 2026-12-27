@@ -8,7 +8,7 @@ Hale is a full-stack MERN app for looking after your body and mind in one place.
 | --- | --- |
 | ![Dark mode](docs/screenshots/dashboard-dark.png) | ![Phone layout](docs/screenshots/mobile.png) |
 
-**Live demo:** _add your Netlify URL here_. Press **Try the demo** on the home page for a temporary account filled with 30 days of sample data.
+**Live demo:** <https://haleappfe.netlify.app>. Press **Try the demo** on the home page for a temporary account filled with 30 days of sample data.
 
 ## Features
 
@@ -194,4 +194,4 @@ See **[DEPLOYMENT.md](DEPLOYMENT.md)** for the full walkthrough: MongoDB Atlas, 
 
 ## License
 
-MIT
+MIT. See [LICENSE](../LICENSE).

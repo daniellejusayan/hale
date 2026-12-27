@@ -23,9 +23,9 @@ Do the steps in order. It takes about 30 minutes the first time.
    ```
    mongodb+srv://<username>:<password>@cluster0.abcde.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
    ```
-   Replace `<password>` with your password, and add a database name, `hale`, right after `.net/`:
+   Replace `<username>` and `<password>` with your database user's details, and add a database name, `hale`, right after `.net/`:
    ```
-   mongodb+srv://dani:MyPassw0rd@cluster0.abcde.mongodb.net/hale?retryWrites=true&w=majority&appName=Cluster0
+   mongodb+srv://<username>:<password>@cluster0.abcde.mongodb.net/hale?retryWrites=true&w=majority&appName=Cluster0
    ```
    If the password contains `@ : / ? #` or `%`, either regenerate one without them or URL-encode them (for example `@` becomes `%40`).
 
