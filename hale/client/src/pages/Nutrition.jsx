@@ -195,8 +195,7 @@ export default function Nutrition() {
                           <div className="min-w-0 flex-1">
                             <p className="truncate text-[15px] font-bold text-ink">{m.name}</p>
                             <p className="truncate text-sm text-muted">
-                              {m.servings !== 1 ? `${fmt(m.servings, 2)} × ` : ""}
-                              {m.servingLabel || (m.source === "manual" ? "Quick add" : "1 serving")}, {fmt(m.nutrients.protein, 1)} g protein{m.source === "estimate" && ", AI estimate"}
+                              {m.servings !== 1 ? (m.servingLabel ? `${fmt(m.servings, 2)} servings of ${m.servingLabel}` : `${fmt(m.servings, 2)} servings`) : m.servingLabel || (m.source === "manual" ? "Quick add" : "1 serving")}, {fmt(m.nutrients.protein, 1)} g protein{m.source === "estimate" && ", AI estimate"}
                             </p>
                           </div>
                           <p className="num shrink-0 font-bold text-ink">{fmt(m.nutrients.calories)} kcal</p>

@@ -62,7 +62,7 @@ export function buildInsights({ user, rows, goals = [] }) {
 
   const strength = sum(last7, "strengthSessions");
   if (sessions >= 2 && strength < 2) {
-    add({ id: "strength", category: "fitness", tone: "suggestion", title: "Add strength training", body: `${strength === 0 ? "No strength sessions" : "Only 1 strength session"} in the last 7 days. Muscle-strengthening on 2+ days a week protects joints, bones and metabolism — bodyweight squats, push-ups and rows are enough.`, action: { label: "Log strength training", to: "/fitness?new=strength" } });
+    add({ id: "strength", category: "fitness", tone: "suggestion", title: "Add strength training", body: `${strength === 0 ? "No strength sessions" : "Only 1 strength session"} in the last 7 days. Muscle-strengthening on 2 or more days a week protects joints, bones and metabolism — bodyweight squats, push-ups and rows are enough.`, action: { label: "Log strength training", to: "/fitness?new=strength" } });
   }
 
   const types14 = new Set(rows.flatMap((r) => r.workoutTypes));
@@ -121,7 +121,7 @@ export function buildInsights({ user, rows, goals = [] }) {
   if (sleepDays.length >= 3) {
     const sleep = avg(sleepDays, "sleepHours");
     if (sleep < 7) {
-      add({ id: "sleep-low", category: "sleep", tone: "suggestion", title: "Aim for 7+ hours of sleep", body: `You're averaging ${round(sleep, 1)} hours. Adults need at least 7. Try a fixed wake-up time, no caffeine after mid-afternoon and screens off 30 minutes before bed.`, action: { label: "Set a bedtime reminder", to: "/goals?reminder=sleep" } });
+      add({ id: "sleep-low", category: "sleep", tone: "suggestion", title: "Aim for 7 or more hours of sleep", body: `You're averaging ${round(sleep, 1)} hours. Adults need at least 7. Try a fixed wake-up time, no caffeine after mid-afternoon and screens off 30 minutes before bed.`, action: { label: "Set a bedtime reminder", to: "/goals?reminder=sleep" } });
     } else {
       add({ id: "sleep-good", category: "sleep", tone: "positive", title: "Solid sleep this week", body: `You're averaging ${round(sleep, 1)} hours a night. Consistent sleep supports recovery, mood and appetite control.` });
     }
@@ -140,7 +140,7 @@ export function buildInsights({ user, rows, goals = [] }) {
   if (moodDays.length >= 2 && ((stress !== null && stress >= 3.5) || (mood !== null && mood <= 2.5))) {
     add({ id: "stress", category: "mind", tone: "suggestion", title: "Take a breathing break", body: "Your recent check-ins show high stress or low mood. A 3-minute breathing exercise can calm your body. If you've felt this way for a while, talking to someone you trust or a professional really helps.", action: { label: "Start breathing", to: "/mind?breathe=1" } });
   } else if (mood !== null && mood >= 4 && moodDays.length >= 3) {
-    add({ id: "mood-good", category: "mind", tone: "positive", title: "Your mood is trending up", body: `Average mood of ${round(mood, 1)}/5 this week. Notice what's helping and keep it in your routine.` });
+    add({ id: "mood-good", category: "mind", tone: "positive", title: "Your mood is trending up", body: `Your mood averaged ${round(mood, 1)} out of 5 this week. Notice what's helping and keep it in your routine.` });
   }
   const lastCheckIn = [...rows].reverse().find((r) => r.checkIns > 0);
   if (!lastCheckIn || lastCheckIn.day <= addDays(today, -3)) {

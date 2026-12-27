@@ -97,7 +97,7 @@ export function TargetsModal({ open, onClose }) {
         <form id="targets-form" onSubmit={saveCustom} className="flex flex-col gap-5">
           {s?.computed && (
             <p className="rounded-xl bg-sunken p-4 text-sm text-ink-2">
-              Your body burns about <b className="text-ink">{fmt(s.bmr)} kcal</b> at rest and about <b className="text-ink">{fmt(s.tdee)} kcal</b> on a normal day (Mifflin–St Jeor formula × activity level). Recommended intake for your goal: <b className="text-ink">{fmt(s.calories)} kcal</b>.
+              Your body burns about <b className="text-ink">{fmt(s.bmr)} kcal</b> at rest and about <b className="text-ink">{fmt(s.tdee)} kcal</b> on a normal day (worked out with the Mifflin–St Jeor formula and your activity level). Recommended intake for your goal: <b className="text-ink">{fmt(s.calories)} kcal</b>.
               {info?.noCutReason === "underweight" && " No calorie cut is applied, because your weight is below the healthy range for your height."}
               {info?.noCutReason === "consideration" && " No calorie cut is applied, because of the pregnancy, breastfeeding or health condition in your profile. Please check these targets with your doctor."}
               {info?.proteinWeightKg != null && user?.profile?.weightKg > info.proteinWeightKg + 0.05 && ` Protein is based on ${fmt(info.proteinWeightKg, 1)} kg, the top of the healthy weight range for your height, because per-kilogram protein advice is meant for a healthy body weight.`}

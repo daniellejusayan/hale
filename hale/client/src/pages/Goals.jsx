@@ -111,8 +111,15 @@ export default function Goals() {
                 </>
               ) : (
                 <>
-                  {PERIOD[g.period]}: <span className="font-bold text-ink">{shown(g.current)}</span> / {shown(g.target)} {unit}
-                  {g.direction === "atMost" && " max"}
+                  {g.direction === "atMost" ? (
+                    <>
+                      {PERIOD[g.period]}: <span className="font-bold text-ink">{shown(g.current)}</span> {unit} so far, limit {shown(g.target)} {unit}
+                    </>
+                  ) : (
+                    <>
+                      {PERIOD[g.period]}: <span className="font-bold text-ink">{shown(g.current)}</span> of {shown(g.target)} {unit}
+                    </>
+                  )}
                 </>
               )}
             </p>

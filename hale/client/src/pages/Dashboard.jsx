@@ -245,7 +245,7 @@ export default function Dashboard() {
                               <span className="truncate">{g.title || g.label}</span>
                             </p>
                             <p className="num shrink-0 text-sm text-muted">
-                              {g.period === "once" ? `${g.percent}% of the way` : `${fmt(g.current, 1)} / ${fmt(g.target)} ${g.unit}`}
+                              {g.period === "once" ? `${g.percent}% of the way` : `${fmt(g.current, 1)} of ${fmt(g.target)} ${g.unit}`}
                               {g.met && <span className="ml-2 font-bold text-pandan-text">Done</span>}
                             </p>
                           </div>
@@ -354,7 +354,7 @@ export default function Dashboard() {
                   <div>
                     <p className="font-bold text-ink">Feeling {MOOD_LABELS[lastMood.mood].toLowerCase()}</p>
                     <p className="text-sm text-muted">
-                      {lastMood.stress ? `Stress ${lastMood.stress}/5` : ""}
+                      {lastMood.stress ? `Stress ${lastMood.stress} out of 5` : ""}
                       {lastMood.stress && row?.mindfulMinutes ? ", " : ""}
                       {row?.mindfulMinutes ? `${fmt(row.mindfulMinutes)} mindful minutes` : ""}
                     </p>

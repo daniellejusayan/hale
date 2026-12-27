@@ -176,7 +176,7 @@ export function WorkoutForm({ open, onClose, meta, workout, defaultDay, defaultT
               <div>
                 <p className="text-sm text-muted">Estimated calories burned</p>
                 <p className="text-2xl font-bold text-ink">{estimate != null ? `${fmt(estimate)} kcal` : "–"}</p>
-                <p className="text-sm text-muted">MET {activity?.met[form.intensity]} × {fmt(user.profile?.weightKg || 70, 1)} kg × hours</p>
+                <p className="text-sm text-muted">Based on the activity, how hard and how long you went, and your weight ({fmt(user.profile?.weightKg || 70, 1)} kg).</p>
               </div>
               <Button variant="secondary" size="sm" onClick={() => set({ manualCalories: true, calories: estimate != null ? String(estimate) : "" })}>
                 Enter my own number
