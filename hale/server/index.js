@@ -3,6 +3,7 @@
 // Vercel looks for an index.js that imports express and default-exports the app.
 import "./src/config/load-env.js";
 import express from "express";
+import mongoose from "mongoose";
 import { env } from "./src/config/env.js";
 import { connectDB } from "./src/config/db.js";
 import { createApp } from "./src/app.js";
@@ -10,11 +11,14 @@ import { createApp } from "./src/app.js";
 // One MongoDB connection per running instance, made on the first request and reused.
 // If it fails, the next request tries again instead of the instance staying broken.
 let connecting = null;
-const connectOnce = () =>
-  (connecting ??= connectDB(env.MONGODB_URI).catch((err) => {
+// Vercel pauses idle instances, which can drop the connection: then connect again.
+const connectOnce = () => {
+  if (connecting && mongoose.connection.readyState === 0) connecting = null;
+  return (connecting ??= connectDB(env.MONGODB_URI).catch((err) => {
     connecting = null;
     throw err;
   }));
+};
 
 const app = express();
 app.disable("x-powered-by");

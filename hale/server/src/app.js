@@ -4,7 +4,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import compression from "compression";
 import morgan from "morgan";
-import { env } from "./config/env.js";
+import { env, isProd } from "./config/env.js";
 import { apiRouter } from "./routes/index.js";
 import { clientDay } from "./middleware/clientDay.js";
 import { apiLimiter } from "./middleware/rateLimits.js";
@@ -25,7 +25,7 @@ export function createApp() {
     }),
   );
   app.use(compression());
-  if (env.NODE_ENV !== "test") app.use(morgan(env.NODE_ENV === "production" ? "tiny" : "dev"));
+  if (env.NODE_ENV !== "test") app.use(morgan(isProd ? "tiny" : "dev"));
   app.use(express.json({ limit: "100kb" }));
   app.use(cookieParser());
   app.use(clientDay);

@@ -41,6 +41,8 @@ function load() {
 }
 
 export const env = load();
-export const isProd = env.NODE_ENV === "production";
+// Deployed on Vercel (live or preview) counts as production even if NODE_ENV wasn't set,
+// so cookies are always Secure and server errors never show their details there.
+export const isProd = env.NODE_ENV === "production" || ["production", "preview"].includes(process.env.VERCEL_ENV);
 export const coachEnabled = Boolean(env.AI_API_KEY && env.AI_API_KEY.trim());
 export const emailEnabled = Boolean(env.BREVO_API_KEY?.trim() && env.EMAIL_FROM);
